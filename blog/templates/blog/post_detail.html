@@ -1,0 +1,56 @@
+{% extends 'loja/base.html' %}
+{% load loja_extras %}
+
+{% block title %}{{ post.titulo }} - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <!-- Coluna do Conteúdo do Blog -->
+        <div class="col-lg-8">
+            <article>
+                <!-- Título e Meta -->
+                <header class="mb-4">
+                    <h1 class="fw-bolder mb-1">{{ post.titulo }}</h1>
+                    <div class="text-muted fst-italic mb-2">Postado em {{ post.data_publicacao|date:"d \d\e F \d\e Y" }} por {{ post.autor.get_full_name|default:post.autor.username }}</div>
+                    <a class="badge bg-secondary text-decoration-none link-light" href="{{ post.produto.categoria.get_absolute_url }}">{{ post.produto.categoria.nome }}</a>
+                </header>
+
+                <!-- Conteúdo do Post -->
+                <section class="mb-5 fs-5">
+                    {{ post.conteudo|linebreaks }}
+                </section>
+            </article>
+        </div>
+
+        <!-- Coluna do Produto em Destaque -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm sticky-top" style="top: 2rem;">
+                {% if post.produto.imagem_principal %}
+                    <img class="card-img-top" src="{{ post.produto.imagem_principal.imagem.url }}" alt="{{ post.produto.nome }}" />
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">{{ post.produto.nome }}</h5>
+                    
+                    <!-- Preço -->
+                    <div class="d-flex align-items-center mb-3">
+                        {% if post.produto.em_promocao and post.produto.preco_promocional %}
+                            <span class="text-danger fs-4 fw-bold me-2">{{ post.produto.preco_promocional|brl_format }}</span>
+                            <span class="text-muted text-decoration-line-through">{{ post.produto.preco|brl_format }}</span>
+                            <span class="badge bg-danger ms-2">-{{ post.produto.percentual_desconto|floatformat:0 }}%</span>
+                        {% else %}
+                            <span class="fs-4 fw-bold">{{ post.produto.preco|brl_format }}</span>
+                        {% endif %}
+                    </div>
+
+                    <p class="card-text">{{ post.produto.descricao|truncatewords:25 }}</p>
+                    <div class="d-grid gap-2">
+                        <a href="{{ post.produto.get_absolute_url }}" class="btn btn-primary">Ver Página do Produto</a>
+                        <button class="btn btn-success add-to-cart-btn" data-product-id="{{ post.produto.id }}">Adicionar ao Carrinho</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

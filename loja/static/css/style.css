@@ -1,0 +1,316 @@
+/* ==========================================================================
+   1. Variáveis Globais de Tema
+   ========================================================================== */
+
+:root {
+  /* Cores (Tema Light - Padrão) */
+  --cor-fundo: #f4f6f8; /* Cinza ainda mais claro */
+  --cor-superficie: #ffffff;
+  --cor-texto-primario: #111827;
+  --cor-texto-secundario: #6b7280;
+  --cor-borda: #e5e7eb;
+  --cor-primaria: #0d6efd;
+  --cor-primaria-hover: #0b5ed7;
+  
+  /* Cores do Header */
+  --header-bg: #131921;
+  --header-sub-bg: #232f3e;
+  --header-text: #ffffff;
+
+  /* Estilos de Layout */
+  --transicao-suave: all 0.3s ease-in-out;
+  --border-radius: 0.5rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  --cor-fundo: #111827;
+  --cor-superficie: #1f2937;
+  --cor-texto-primario: #f9fafb;
+  --cor-texto-secundario: #9ca3af;
+  --cor-borda: #374151;
+  --cor-primaria: #3b82f6;
+  --cor-primaria-hover: #60a5fa;
+
+  --header-bg: #131921;
+  --header-sub-bg: #232f3e;
+}
+
+/* ==========================================================================
+   2. Estilos Base e Globais
+   ========================================================================== */
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-primario);
+  transition: var(--transicao-suave);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Garante que a cor do texto seja aplicada a elementos comuns */
+p, h1, h2, h3, h4, h5, h6, span, div, li, th, td, label {
+    color: var(--cor-texto-primario);
+}
+
+.text-secondary {
+    color: var(--cor-texto-secundario) !important;
+}
+
+.text-muted {
+    color: var(--cor-texto-secundario) !important;
+}
+
+a {
+  color: var(--cor-primaria);
+  transition: var(--transicao-suave);
+}
+a:hover {
+  color: var(--cor-primaria-hover);
+  text-decoration: none;
+}
+
+/* Componentes arredondados e com cores do tema */
+.card, .btn, .form-control, .alert, .list-group-item, .dropdown-menu, .breadcrumb {
+    border-radius: var(--border-radius) !important;
+    border: 1px solid var(--cor-borda);
+}
+.form-control, .list-group-item, .dropdown-menu, .breadcrumb {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto-primario);
+}
+.form-control:focus {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto-primario);
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-primaria) 25%, transparent);
+}
+.list-group-item.active {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+
+.card {
+    background-color: var(--cor-superficie);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transicao-suave);
+}
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn {
+    transition: var(--transicao-suave);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+.btn-primary:hover {
+    background-color: var(--cor-primaria-hover);
+    border-color: var(--cor-primaria-hover);
+}
+
+/* ==========================================================================
+   3. Header "Estilo Amazon"
+   ========================================================================== */
+
+#main-header {
+  background-color: var(--header-bg);
+  padding: 0.75rem 0;
+  box-shadow: var(--shadow-md);
+}
+
+#main-header .navbar-brand {
+  color: var(--header-text);
+  letter-spacing: 0.05em;
+  transition: var(--transicao-suave);
+}
+#main-header .header-link,
+#main-header .nav-link {
+  color: var(--header-text) !important;
+  transition: var(--transicao-suave);
+}
+#main-header .navbar-brand span {
+    color: var(--cor-primaria) !important;
+}
+#main-header .header-link:hover,
+#main-header .nav-link:hover {
+    color: color-mix(in srgb, var(--header-text) 70%, transparent) !important;
+}
+
+
+/* Barra de Busca Ajustada */
+.header-search-bar .dropdown-toggle {
+  background-color: #f8f9fa !important;
+  color: #495057 !important;
+  border-color: #ced4da !important;
+  border-right: none;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.header-search-bar .form-control {
+  background-color: #ffffff !important;
+  color: #212529 !important;
+  border-radius: 0 !important;
+  border-color: #ced4da !important;
+}
+.header-search-bar .form-control::placeholder {
+  color: #6c757d !important;
+}
+.header-search-bar .btn-primary {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+#sub-header {
+  background-color: var(--header-sub-bg);
+}
+#sub-header .nav-link {
+  color: var(--header-text);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--border-radius) / 2);
+  transition: var(--transicao-suave);
+}
+#sub-header .nav-link:hover {
+  border-color: var(--header-text);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================================
+   4. Footer
+   ========================================================================== */
+footer {
+  background-color: var(--cor-superficie) !important;
+  border-top: 1px solid var(--cor-borda);
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+footer h5 {
+    color: var(--cor-texto-primario) !important;
+    font-weight: 600;
+}
+footer a {
+    color: var(--cor-texto-secundario) !important;
+    text-decoration: none !important;
+    transition: var(--transicao-suave);
+}
+footer a:hover {
+    color: var(--cor-primaria) !important;
+}
+
+/* Product Detail Image Zoom */
+.product-image-container {
+    position: relative;
+    width: 100%;
+    height: 400px; /* Fixed height for consistency */
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--border-radius);
+    background-color: var(--cor-superficie);
+}
+
+.product-main-image {
+    transition: transform 0.3s ease-in-out;
+    object-fit: contain !important;
+    height: 100% !important;
+    width: auto !important;
+}
+
+.product-image-container:hover .product-main-image {
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   5. Componentes Específicos
+   ========================================================================== */
+
+/* Selo de Desconto */
+.selo-desconto {
+    display: inline-block;
+    padding: 0.25em 0.6em;
+    font-size: 0.75em;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: 0.375rem;
+    background-color: #dc3545;
+    margin-left: 0.5rem;
+    transform: rotate(-2deg);
+    box-shadow: var(--shadow-sm);
+    flex-shrink: 0; /* Impede que o selo encolha */
+}
+
+/* ==========================================================================
+   6. Seções Específicas da Página
+   ========================================================================== */
+
+.featured-products {
+    background-color: var(--cor-superficie);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+.featured-products h2 {
+    color: var(--cor-texto-primario);
+}
+
+/* ==========================================================================
+   7. Correções e Overrides
+   ========================================================================== */
+
+[data-theme="dark"] .text-muted {
+    color: var(--cor-texto-secundario) !important;
+}
+
+[data-theme="dark"] .card .card-title,
+[data-theme="dark"] .card .card-title a {
+    color: var(--cor-texto-primario) !important;
+}
+
+[data-theme="dark"] .header-search-bar .dropdown-toggle {
+    background-color: var(--cor-superficie) !important;
+    color: var(--cor-texto-primario) !important;
+    border-color: var(--cor-borda) !important;
+}
+
+/* ==========================================================================
+   8. Correções e Ajustes (24/09/2025)
+   ========================================================================== */
+
+/* Ajuste 1: Reduz um pouco o tamanho da fonte base global */
+body {
+    font-size: 0.95rem;
+}
+
+/* Ajuste 2: Garante que o link de login seja visível em todos os temas */
+#main-header .header-link {
+    background-color: transparent !important;
+}
+
+/* Ajuste 3: Corrige a cor do texto do menu dropdown no modo escuro */
+[data-theme="dark"] .header-search-bar .dropdown-item {
+    color: var(--cor-texto-primario) !important;
+}
+
+[data-theme="dark"] .header-search-bar .dropdown-item:hover, 
+[data-theme="dark"] .header-search-bar .dropdown-item:focus {
+    color: var(--cor-texto-primario) !important;
+    background-color: #374151;
+}

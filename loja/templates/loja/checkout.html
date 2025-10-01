@@ -1,0 +1,74 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Finalizar Compra - Universo Miau{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Finalizar Compra</h1>
+
+    <div class="row g-5">
+        <!-- Coluna do Resumo do Pedido -->
+        <div class="col-md-5 col-lg-4 order-md-last">
+            <h4 class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-primary">Seu Carrinho</span>
+                <span class="badge bg-primary rounded-pill">{{ cart|length }}</span>
+            </h4>
+            <ul class="list-group mb-3">
+                {% for item in cart %}
+                <li class="list-group-item d-flex justify-content-between lh-sm">
+                    <div>
+                        <h6 class="my-0">{{ item.product.nome }}</h6>
+                        <small class="text-secondary">Qtd: {{ item.quantity }}</small>
+                    </div>
+                    <span class="text-secondary">R$ {{ item.total_price|floatformat:2 }}</span>
+                </li>
+                {% endfor %}
+                <li class="list-group-item d-flex justify-content-between fw-bold">
+                    <span>Total (BRL)</span>
+                    <strong>R$ {{ cart.get_total_price|floatformat:2 }}</strong>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Coluna do Formulário de Endereço -->
+        <div class="col-md-7 col-lg-8">
+            <h4 class="mb-3">Endereço de Entrega</h4>
+            <form action="." method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label for="id_first_name" class="form-label">Nome</label>
+                        {{ form.first_name|add_class:"form-control" }}
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="id_last_name" class="form-label">Sobrenome</label>
+                        {{ form.last_name|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label for="id_email" class="form-label">Email</label>
+                        {{ form.email|add_class:"form-control" }}
+                    </div>
+                    <div class="col-12">
+                        <label for="id_address" class="form-label">Endereço</label>
+                        {{ form.address|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="id_postal_code" class="form-label">CEP</label>
+                        {{ form.postal_code|add_class:"form-control" }}
+                    </div>
+                    <div class="col-md-6">
+                        <label for="id_city" class="form-label">Cidade</label>
+                        {{ form.city|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <button class="w-100 btn btn-primary btn-lg" type="submit">Criar Pedido</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

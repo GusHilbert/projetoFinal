@@ -1,0 +1,32 @@
+{% extends 'loja/base.html' %}
+
+{% block title %}Categorias | Universo Miau{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Categorias</h1>
+    
+    {% for departamento in departamentos %}
+    <div class="mb-5">
+        <h2 class="mb-3">{{ departamento.nome }}</h2>
+        <div class="row">
+            {% for categoria in categorias %}
+            {% if categoria.departamento == departamento %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ categoria.nome }}</h5>
+                        <p class="card-text">{{ categoria.descricao|truncatewords:20 }}</p>
+                        <a href="{{ categoria.get_absolute_url }}" class="btn btn-primary">Ver Produtos</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+    {% empty %}
+    <div class="alert alert-info">Nenhum departamento disponível no momento.</div>
+    {% endfor %}
+</div>
+{% endblock %}

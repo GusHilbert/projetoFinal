@@ -1,0 +1,28 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block title %}Departamentos | Universo Miau{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">Departamentos</h1>
+    
+    <div class="row">
+        {% for departamento in departamentos %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h5 class="card-title">{{ departamento.nome }}</h5>
+                    <p class="card-text">{{ departamento.descricao|truncatewords:20 }}</p>
+                    <a href="{{ departamento.get_absolute_url }}" class="btn btn-primary">Ver produtos</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p class="alert alert-info">Nenhum departamento disponível no momento.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

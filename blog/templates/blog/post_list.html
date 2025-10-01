@@ -1,0 +1,43 @@
+{% extends 'loja/base.html' %}
+
+{% block title %}Blog de Reviews - {{ block.super }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="display-5 fw-bold mb-4">Reviews de Produtos</h1>
+            <p class="lead mb-5">Confira as análises e promoções especiais dos nossos produtos, preparadas para você.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        {% for post in posts %}
+        <div class="col-md-6 col-lg-4">
+            <div class="card h-100 shadow-sm blog-post-card">
+                {% if post.produto.imagem_principal %}
+                    <a href="{{ post.get_absolute_url }}">
+                        <img src="{{ post.produto.imagem_principal.imagem.url }}" class="card-img-top" alt="{{ post.titulo }}">
+                    </a>
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title fw-bold"><a href="{{ post.get_absolute_url }}" class="text-decoration-none text-dark">{{ post.titulo }}</a></h5>
+                    <p class="card-text text-muted small">Review do produto: <a href="{{ post.produto.get_absolute_url }}">{{ post.produto.nome }}</a></p>
+                    <p class="card-text">{{ post.conteudo|truncatewords:20 }}</p>
+                    <div class="mt-auto">
+                        <a href="{{ post.get_absolute_url }}" class="btn btn-primary">Leia o Review Completo</a>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <small class="text-muted">Por: {{ post.autor.get_full_name|default:post.autor.username }} em {{ post.data_publicacao|date:"d/m/Y" }}</small>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <p>Ainda não há nenhum review publicado. Volte em breve!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

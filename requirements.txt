@@ -1,0 +1,4 @@
+Django
+django-jazzmin
+django-widget-tweaks
+Pillow

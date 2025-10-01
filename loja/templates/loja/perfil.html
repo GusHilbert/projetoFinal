@@ -1,0 +1,45 @@
+{% extends 'loja/base.html' %}
+
+{% block title %}Meu Perfil{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Bem-vindo, {{ user.username }}!</h2>
+
+    <h3 class="mt-5 mb-3">Meus Pedidos</h3>
+    {% if orders %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID do Pedido</th>
+                        <th>Data</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Detalhes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr>
+                            <td>{{ order.id }}</td>
+                            <td>{{ order.created|date:"d/m/Y H:i" }}</td>
+                            <td>R$ {{ order.get_total_cost|floatformat:2 }}</td>
+                            <td>{% if order.paid %}Pago{% else %}Pendente{% endif %}</td>
+                            <td><a href="#" class="btn btn-sm btn-info">Ver Detalhes</a></td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p>Você ainda não fez nenhum pedido.</p>
+    {% endif %}
+
+    <h3 class="mt-5 mb-3">Informações da Conta</h3>
+    <p><strong>Nome de Usuário:</strong> {{ user.username }}</p>
+    <p><strong>Email:</strong> {{ user.email }}</p>
+    <p><a href="#" class="btn btn-secondary">Editar Perfil</a></p>
+
+</div>
+{% endblock %}

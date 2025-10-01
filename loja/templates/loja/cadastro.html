@@ -1,0 +1,56 @@
+{% extends 'loja/base.html' %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Cadastro{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h3>Cadastro</h3>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        {% for field in form %}
+                            <div class="form-group mb-3">
+                                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field|add_class:"form-control" }}
+
+                                {# Bloco de validação de senha em tempo real #}
+                                {% if field.name == 'password1' %}
+                                <div id="password-checklist" class="mt-2 text-muted">
+                                    <small id="length-check" class="d-block"><i class="bi bi-x-circle-fill me-1"></i> Pelo menos 8 caracteres</small>
+                                    <small id="upper-check" class="d-block"><i class="bi bi-x-circle-fill me-1"></i> Uma letra maiúscula</small>
+                                    <small id="lower-check" class="d-block"><i class="bi bi-x-circle-fill me-1"></i> Uma letra minúscula</small>
+                                    <small id="number-check" class="d-block"><i class="bi bi-x-circle-fill me-1"></i> Pelo menos um número</small>
+                                    <small id="special-check" class="d-block"><i class="bi bi-x-circle-fill me-1"></i> Pelo menos um caractere especial (ex: @, #, $)</small>
+                                </div>
+                                {% endif %}
+
+                                {% if field.help_text %}
+                                    <small class="form-text text-muted">{{ field.help_text }}</small>
+                                {% endif %}
+                                {% for error in field.errors %}
+                                    <div class="invalid-feedback d-block">{{ error }}</div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                        <button type="submit" class="btn btn-primary w-100">Cadastrar</button>
+                    </form>
+                    <p class="mt-3 text-center">
+                        Já tem uma conta? <a href="{% url 'loja:login' %}">Faça login aqui</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/password_validation.js' %}"></script>
+{% endblock scripts %}

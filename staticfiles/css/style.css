@@ -1,0 +1,175 @@
+/* ==========================================================================
+   1. Variáveis Globais de Tema
+   ========================================================================== */
+
+:root {
+  /* Cores (Tema Light - Padrão) */
+  --cor-fundo: #f4f6f8; /* Cinza ainda mais claro */
+  --cor-superficie: #ffffff;
+  --cor-texto-primario: #111827;
+  --cor-texto-secundario: #6b7280;
+  --cor-borda: #e5e7eb;
+  --cor-primaria: #0d6efd;
+  --cor-primaria-hover: #0b5ed7;
+  
+  /* Cores do Header */
+  --header-bg: #131921;
+  --header-sub-bg: #232f3e;
+  --header-text: #ffffff;
+
+  /* Estilos de Layout */
+  --transicao-suave: all 0.2s ease-in-out;
+  --border-radius: 0.5rem;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+}
+
+[data-theme="dark"] {
+  --cor-fundo: #111827;
+  --cor-superficie: #1f2937;
+  --cor-texto-primario: #f9fafb;
+  --cor-texto-secundario: #9ca3af;
+  --cor-borda: #374151;
+  --cor-primaria: #3b82f6;
+  --cor-primaria-hover: #60a5fa;
+
+  --header-bg: #131921;
+  --header-sub-bg: #232f3e;
+}
+
+/* ==========================================================================
+   2. Estilos Base e Globais
+   ========================================================================== */
+
+body {
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto-primario);
+  transition: var(--transicao-suave);
+  font-family: 'Inter', sans-serif;
+}
+
+.text-secondary {
+    color: var(--cor-texto-secundario) !important;
+}
+
+a {
+  color: var(--cor-primaria);
+  transition: var(--transicao-suave);
+}
+a:hover {
+  color: var(--cor-primaria-hover);
+}
+
+/* Componentes arredondados e com cores do tema */
+.card, .btn, .form-control, .alert, .list-group-item, .dropdown-menu, .breadcrumb {
+    border-radius: var(--border-radius) !important;
+    border: 1px solid var(--cor-borda);
+}
+.form-control, .list-group-item, .dropdown-menu, .breadcrumb {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto-primario);
+}
+.form-control:focus {
+    background-color: var(--cor-superficie);
+    color: var(--cor-texto-primario);
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--cor-primaria) 25%, transparent);
+}
+.list-group-item.active {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+}
+
+.card {
+    background-color: var(--cor-superficie);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transicao-suave);
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    transition: var(--transicao-suave);
+}
+.btn-primary:hover {
+    background-color: var(--cor-primaria-hover);
+    border-color: var(--cor-primaria-hover);
+}
+
+/* ==========================================================================
+   3. Header "Estilo Amazon"
+   ========================================================================== */
+
+#main-header {
+  background-color: var(--header-bg);
+  padding: 0.75rem 0;
+}
+
+#main-header .navbar-brand,
+#main-header .header-link,
+#main-header .nav-link {
+  color: var(--header-text) !important;
+  transition: var(--transicao-suave);
+}
+#main-header .navbar-brand span {
+    color: var(--cor-primaria) !important;
+}
+#main-header .header-link:hover,
+#main-header .nav-link:hover {
+    color: color-mix(in srgb, var(--header-text) 70%, transparent) !important;
+}
+
+
+/* Barra de Busca Ajustada */
+.header-search-bar .dropdown-toggle {
+  background-color: #f3f3f3;
+  color: #495057;
+  border-color: #ced4da; /* Borda padrão do bootstrap para consistência */
+  border-right: none;
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.header-search-bar .form-control {
+  border-radius: 0 !important;
+  border-color: #ced4da;
+}
+.header-search-bar .btn-primary {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+
+#sub-header {
+  background-color: var(--header-sub-bg);
+}
+#sub-header .nav-link {
+  color: var(--header-text);
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  border-radius: calc(var(--border-radius) / 2);
+}
+#sub-header .nav-link:hover {
+  border-color: var(--header-text);
+}
+
+/* ==========================================================================
+   4. Footer
+   ========================================================================== */
+footer {
+  background-color: var(--cor-superficie) !important;
+  border-top: 1px solid var(--cor-borda);
+}
+footer h5 {
+    color: var(--cor-texto-primario) !important;
+}
+footer a {
+    color: var(--cor-texto-secundario) !important;
+    text-decoration: none !important;
+}
+footer a:hover {
+    color: var(--cor-primaria) !important;
+}

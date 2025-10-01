@@ -1,0 +1,15 @@
+{% extends 'loja/base.html' %}
+
+{% block title %}Pedido Recebido! - Universo Miau{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center">
+        <i class="bi bi-check-circle-fill text-success" style="font-size: 6rem;"></i>
+        <h1 class="mt-4 fw-bold">Obrigado!</h1>
+        <p class="fs-5 text-secondary">Seu pedido foi recebido com sucesso.</p>
+        <p>Um e-mail de confirmação será enviado em breve.</p>
+        <a href="{% url 'loja:home' %}" class="btn btn-primary btn-lg mt-3">Voltar para a Home</a>
+    </div>
+</div>
+{% endblock %}

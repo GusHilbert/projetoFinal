@@ -1,0 +1,163 @@
+{% extends 'loja/base.html' %}
+{% load static %}
+
+{% block title %}Carrinho de Compras - Universo Miau{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <h1 class="fw-bold mb-4">Seu Carrinho de Compras</h1>
+
+    {% if cart %}
+    <div class="row g-5">
+        <!-- Coluna dos Itens do Carrinho -->
+        <div class="col-lg-8">
+            {% for item in cart %}
+            <div class="card mb-3 shadow-sm">
+                <div class="row g-0">
+                    <div class="col-md-3 d-flex align-items-center justify-content-center">
+                        {% if item.product.imagem_principal %}
+                            <img src="{{ item.product.imagem_principal.imagem.url }}" class="img-fluid rounded-start" alt="{{ item.product.nome }}" style="max-height: 150px; object-fit: contain; padding: 1rem;">
+                        {% else %}
+                            <div class="d-flex align-items-center justify-content-center w-100" style="height: 150px; background-color: #e9ecef;">
+                                <p class="text-secondary">Sem imagem</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-9">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h5 class="card-title fw-bold">{{ item.product.nome }}</h5>
+                                    <p class="card-text text-secondary">Preço unitário: R$ {{ item.price|floatformat:2 }}</p>
+                                    <div class="d-flex align-items-center">
+                                        <a href="{% url 'loja:cart_decrease' item.product.id %}" class="btn btn-sm btn-outline-secondary">-</a>
+                                        <span class="mx-2">{{ item.quantity }}</span>
+                                        <a href="{% url 'loja:cart_increase' item.product.id %}" class="btn btn-sm btn-outline-secondary">+</a>
+                                    </div>
+                                </div>
+                                <div>
+                                    <a href="{% url 'loja:cart_remove' item.product.id %}" class="btn btn-sm btn-outline-danger" title="Remover item">
+                                        <i class="bi bi-trash-fill"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <p class="card-text fs-5 fw-bold text-end mt-2">Subtotal: R$ {{ item.total_price|floatformat:2 }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- Coluna do Resumo do Pedido -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold fs-4 mb-3">Resumo do Pedido</h5>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            Subtotal ({{ cart|length }} itens)
+                            <span>R$ {{ cart.get_total_price|floatformat:2 }}</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                            Frete
+                            <span id="shipping-cost">--</span>
+                        </li>
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0 fw-bold fs-5 border-0">
+                            Total
+                            <span id="total-price">R$ {{ cart.get_total_price|floatformat:2 }}</span>
+                        </li>
+                    </ul>
+                    <div class="mt-4">
+                        <h6 class="fw-bold">Calcular Frete</h6>
+                        <form id="shipping-form" class="d-flex">
+                            {% csrf_token %}
+                            <input type="text" class="form-control me-2" id="cep" placeholder="Digite seu CEP">
+                            <button type="submit" class="btn btn-primary" id="shipping-button">Calcular</button>
+                        </form>
+                        <div id="shipping-address" class="mt-2 text-secondary"></div>
+                        <div id="shipping-error" class="text-danger mt-2"></div>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <a href="{% url 'loja:checkout' %}" class="btn btn-primary btn-lg">Finalizar Compra</a>
+                        <a href="{% url 'loja:produtos' %}" class="btn btn-outline-secondary">Continuar Comprando</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <i class="bi bi-cart-x" style="font-size: 6rem; color: var(--cor-texto-secundario);"></i>
+        <h2 class="mt-4">Seu carrinho está vazio</h2>
+        <p class="text-secondary">Parece que você ainda não adicionou nenhum produto.</p>
+        <a href="{% url 'loja:produtos' %}" class="btn btn-primary btn-lg mt-3">Começar a Comprar</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    document.getElementById('shipping-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const cep = document.getElementById('cep').value;
+        const url = "{% url 'loja:calcular_frete' %}";
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        const shippingButton = document.getElementById('shipping-button');
+        const shippingError = document.getElementById('shipping-error');
+        const shippingAddress = document.getElementById('shipping-address');
+
+        shippingButton.disabled = true;
+        shippingButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Calculando...';
+        shippingError.textContent = '';
+        shippingAddress.innerHTML = '';
+
+        console.log('Enviando CEP:', cep);
+        console.log('CSRF Token:', csrfToken);
+
+        fetch(url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrfToken
+            },
+            body: JSON.stringify({ cep: cep })
+        })
+        .then(response => {
+            console.log('Resposta do servidor:', response);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log('Dados recebidos:', data);
+            if (data.error) {
+                shippingError.textContent = data.error;
+                document.getElementById('shipping-cost').textContent = '--';
+                document.getElementById('total-price').textContent = `R$ {{ cart.get_total_price|floatformat:2 }}`;
+            } else {
+                document.getElementById('shipping-cost').textContent = `R$ ${data.shipping_cost}`;
+                document.getElementById('total-price').textContent = `R$ ${data.total_price}`;
+                const address = data.address;
+                if (address.logradouro) {
+                    shippingAddress.innerHTML = `
+                        <p class="mb-0">${address.logradouro}, ${address.bairro}</p>
+                        <p class="mb-0">${address.localidade} - ${address.uf}</p>
+                    `;
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            shippingError.textContent = 'Ocorreu um erro ao calcular o frete. Verifique o console para mais detalhes.';
+        })
+        .finally(() => {
+            shippingButton.disabled = false;
+            shippingButton.textContent = 'Calcular';
+        });
+    });
+</script>
+{% endblock %}
+
